@@ -1,0 +1,210 @@
+[
+  {
+    "topic": "Cây nhị phân",
+    "title": "Tính chiều cao cây nhị phân",
+    "prompt": "Viết hàm cao(TNode T): cây rỗng cao 0; cây khác rỗng cao 1 + max(chiều cao trái, chiều cao phải). Viết hàm gọi từ root.",
+    "checks": [
+      "T\\s*==\\s*null",
+      "return\\s+0",
+      "Math\\.max\\s*\\(\\s*cao\\s*\\(\\s*T\\.left\\s*\\)\\s*,\\s*cao\\s*\\(\\s*T\\.right\\s*\\)\\s*\\)",
+      "return\\s+1\\s*\\+",
+      "cao\\s*\\(\\s*root\\s*\\)"
+    ],
+    "sample": "int cao(TNode T){ if(T==null) return 0; return 1+Math.max(cao(T.left),cao(T.right)); }\nint cao(){ return cao(root); }"
+  },
+  {
+    "topic": "Cây nhị phân",
+    "title": "Tìm giá trị X trong BST",
+    "prompt": "Viết timX(TNode T, int x) trả về true nếu tìm thấy, false nếu không. So sánh x với T.data để rẽ trái/phải; viết hàm gọi từ root.",
+    "checks": [
+      "T\\s*==\\s*null",
+      "return\\s+false",
+      "T\\.data\\s*==\\s*x",
+      "x\\s*<\\s*T\\.data",
+      "T\\.left",
+      "T\\.right",
+      "timX\\s*\\(\\s*root\\s*,\\s*x\\s*\\)"
+    ],
+    "sample": "boolean timX(TNode T,int x){ if(T==null)return false; if(T.data==x)return true; if(x<T.data)return timX(T.left,x); return timX(T.right,x); }\nboolean timX(int x){ return timX(root,x); }"
+  },
+  {
+    "topic": "Cây nhị phân",
+    "title": "Kiểm tra cây cân bằng",
+    "prompt": "Viết cb(TNode T): cây rỗng cân bằng; nếu |cao(trái)-cao(phải)| > 1 thì false; ngược lại kiểm tra đệ quy cả hai cây con. Viết canbang() gọi từ root.",
+    "checks": [
+      "T\\s*==\\s*null",
+      "return\\s+true",
+      "Math\\.abs",
+      "cao\\s*\\(\\s*T\\.left\\s*\\)",
+      "cao\\s*\\(\\s*T\\.right\\s*\\)",
+      ">\\s*1",
+      "cb\\s*\\(\\s*T\\.left\\s*\\)\\s*&&\\s*cb\\s*\\(\\s*T\\.right\\s*\\)",
+      "cb\\s*\\(\\s*root\\s*\\)"
+    ],
+    "sample": "boolean cb(TNode T){ if(T==null)return true; if(Math.abs(cao(T.left)-cao(T.right))>1)return false; return cb(T.left)&&cb(T.right); }\nboolean canbang(){ return cb(root); }"
+  },
+  {
+    "topic": "Cây nhị phân",
+    "title": "Chèn một giá trị vào BST",
+    "prompt": "Viết insertBST(int x,TNode T): tạo nút nếu T null; không chèn trùng; x nhỏ hơn thì chèn trái, lớn hơn thì chèn phải; trả về T và cập nhật root.",
+    "checks": [
+      "T\\s*==\\s*null",
+      "new\\s+TNode\\s*\\(\\s*x\\s*\\)",
+      "x\\s*==\\s*T\\.data",
+      "x\\s*<\\s*T\\.data",
+      "insertBST\\s*\\(\\s*x\\s*,\\s*T\\.left\\s*\\)",
+      "insertBST\\s*\\(\\s*x\\s*,\\s*T\\.right\\s*\\)",
+      "return\\s+T",
+      "root\\s*=\\s*insertBST\\s*\\(\\s*x\\s*,\\s*root\\s*\\)"
+    ],
+    "sample": "TNode insertBST(int x,TNode T){ if(T==null)T=new TNode(x); else if(x==T.data)System.out.println(\"Da co\"); else if(x<T.data)T.left=insertBST(x,T.left); else T.right=insertBST(x,T.right); return T; }\nvoid insertBST(int x){ root=insertBST(x,root); }"
+  },
+  {
+    "topic": "Cây nhị phân",
+    "title": "Tính tổng các nút có giá trị lẻ",
+    "prompt": "Viết tongle(TNode T): cây rỗng trả 0; nút lẻ thì cộng T.data và hai cây con; nút chẵn chỉ cộng hai cây con.",
+    "checks": [
+      "T\\s*==\\s*null",
+      "return\\s+0",
+      "T\\.data\\s*%\\s*2\\s*!=\\s*0",
+      "T\\.data\\s*\\+\\s*tongle\\s*\\(\\s*T\\.left\\s*\\)\\s*\\+\\s*tongle\\s*\\(\\s*T\\.right\\s*\\)",
+      "tongle\\s*\\(\\s*T\\.left\\s*\\)\\s*\\+\\s*tongle\\s*\\(\\s*T\\.right\\s*\\)"
+    ],
+    "sample": "int tongle(TNode T){ if(T==null)return 0; if(T.data%2!=0)return T.data+tongle(T.left)+tongle(T.right); return tongle(T.left)+tongle(T.right); }"
+  },
+  {
+    "topic": "Cây nhị phân",
+    "title": "Tính tổng tất cả các nút",
+    "prompt": "Viết tongn(TNode T) tính tổng data toàn cây; cây rỗng trả 0. Viết thêm hàm tongn() gọi từ root.",
+    "checks": [
+      "T\\s*==\\s*null",
+      "return\\s+0",
+      "T\\.data\\s*\\+",
+      "tongn\\s*\\(\\s*T\\.left\\s*\\)",
+      "tongn\\s*\\(\\s*T\\.right\\s*\\)",
+      "tongn\\s*\\(\\s*root\\s*\\)"
+    ],
+    "sample": "int tongn(TNode T){ if(T==null)return 0; return T.data+tongn(T.left)+tongn(T.right); }\nint tongn(){ return tongn(root); }"
+  },
+  {
+    "topic": "Danh sách liên kết",
+    "title": "Đếm số phần tử trong danh sách",
+    "prompt": "Viết dem() đếm số nút từ head đến hết danh sách.",
+    "checks": [
+      "int\\s+k\\s*=\\s*0",
+      "Node\\s+p\\s*=\\s*head",
+      "while\\s*\\(\\s*p\\s*!=\\s*null\\s*\\)",
+      "k\\+\\+",
+      "p\\s*=\\s*p\\.next",
+      "return\\s+k"
+    ],
+    "sample": "int dem(){ int k=0; Node p=head; while(p!=null){ k++; p=p.next; } return k; }"
+  },
+  {
+    "topic": "Danh sách liên kết",
+    "title": "Tính tổng các phần tử",
+    "prompt": "Viết tong() cộng data của tất cả nút trong danh sách liên kết đơn.",
+    "checks": [
+      "int\\s+k\\s*=\\s*0",
+      "Node\\s+p\\s*=\\s*head",
+      "while\\s*\\(\\s*p\\s*!=\\s*null\\s*\\)",
+      "k\\s*=\\s*k\\s*\\+\\s*p\\.data",
+      "p\\s*=\\s*p\\.next",
+      "return\\s+k"
+    ],
+    "sample": "int tong(){ int k=0; Node p=head; while(p!=null){ k=k+p.data; p=p.next; } return k; }"
+  },
+  {
+    "topic": "Danh sách liên kết",
+    "title": "Đếm số phần tử lẻ",
+    "prompt": "Viết demle() đếm các nút có data là số lẻ.",
+    "checks": [
+      "int\\s+k\\s*=\\s*0",
+      "Node\\s+p\\s*=\\s*head",
+      "while\\s*\\(\\s*p\\s*!=\\s*null\\s*\\)",
+      "p\\.data\\s*%\\s*2\\s*!=\\s*0",
+      "k\\+\\+",
+      "p\\s*=\\s*p\\.next",
+      "return\\s+k"
+    ],
+    "sample": "int demle(){ int k=0; Node p=head; while(p!=null){ if(p.data%2!=0)k++; p=p.next; } return k; }"
+  },
+  {
+    "topic": "Danh sách liên kết",
+    "title": "Tìm giá trị lớn nhất",
+    "prompt": "Viết max(): xử lý danh sách rỗng; nếu không, khởi tạo max bằng head.data rồi duyệt phần còn lại để cập nhật.",
+    "checks": [
+      "head\\s*==\\s*null",
+      "int\\s+k\\s*=\\s*head\\.data",
+      "Node\\s+p\\s*=\\s*head\\.next",
+      "while\\s*\\(\\s*p\\s*!=\\s*null\\s*\\)",
+      "k\\s*<\\s*p\\.data",
+      "k\\s*=\\s*p\\.data",
+      "return\\s+k"
+    ],
+    "sample": "int max(){ if(head==null)return Integer.MIN_VALUE; int k=head.data; Node p=head.next; while(p!=null){ if(k<p.data)k=p.data; p=p.next; } return k; }"
+  },
+  {
+    "topic": "Danh sách liên kết",
+    "title": "Thêm phần tử x vào cuối danh sách",
+    "prompt": "Viết append(int x): tạo nút mới; nếu rỗng gán head; nếu không tìm nút cuối rồi nối nút mới.",
+    "checks": [
+      "new\\s+Node\\s*\\(\\s*x\\s*\\)",
+      "head\\s*==\\s*null",
+      "head\\s*=\\s*t",
+      "while\\s*\\(\\s*p\\.next\\s*!=\\s*null\\s*\\)",
+      "p\\.next\\s*=\\s*t"
+    ],
+    "sample": "void append(int x){ Node t=new Node(x); if(head==null)head=t; else{ Node p=head; while(p.next!=null)p=p.next; p.next=t; } }"
+  },
+  {
+    "topic": "Danh sách liên kết",
+    "title": "Chèn x vào vị trí k",
+    "prompt": "Viết insert(int x,int k), vị trí đánh số từ 1. Xử lý k<1, chèn đầu, tìm nút đứng trước vị trí chèn và báo vị trí không hợp lệ.",
+    "checks": [
+      "k\\s*<\\s*1",
+      "k\\s*==\\s*1",
+      "new\\s+Node\\s*\\(\\s*x\\s*,\\s*p\\.next\\s*\\)",
+      "p\\.next\\s*=\\s*t",
+      "p\\s*==\\s*null"
+    ],
+    "sample": "void insert(int x,int k){ if(k<1){} else if(k==1){ head=new Node(x,head); } else{ int vt=1; Node p=head; while(p!=null && vt<k-1){vt++;p=p.next;} if(p==null){} else{Node t=new Node(x,p.next);p.next=t;} } }"
+  },
+  {
+    "topic": "Danh sách liên kết",
+    "title": "Xóa nút đầu",
+    "prompt": "Viết deleteFirst(): nếu head null thông báo không xóa được; ngược lại gán head=head.next.",
+    "checks": [
+      "head\\s*==\\s*null",
+      "head\\s*=\\s*head\\.next"
+    ],
+    "sample": "void deleteFirst(){ if(head==null){ System.out.println(\"Khong xoa duoc\"); } else{ head=head.next; } }"
+  },
+  {
+    "topic": "Danh sách liên kết",
+    "title": "Xóa nút cuối",
+    "prompt": "Viết deleteLast(): xử lý danh sách rỗng, chỉ có một nút, hoặc nhiều nút. Tìm nút kế cuối rồi đặt p.next=null.",
+    "checks": [
+      "head\\s*==\\s*null",
+      "head\\.next\\s*==\\s*null",
+      "head\\s*=\\s*null",
+      "while\\s*\\(\\s*p\\.next\\.next\\s*!=\\s*null\\s*\\)",
+      "p\\.next\\s*=\\s*null"
+    ],
+    "sample": "void deleteLast(){ if(head==null){} else if(head.next==null){head=null;} else{Node p=head; while(p.next.next!=null)p=p.next; p.next=null;} }"
+  },
+  {
+    "topic": "Danh sách liên kết",
+    "title": "Xóa nút tại vị trí k",
+    "prompt": "Viết xoak(int k), vị trí đánh số từ 1. Xử lý danh sách rỗng, xóa đầu, vị trí không hợp lệ; nối nút trước với nút sau nút bị xóa.",
+    "checks": [
+      "head\\s*==\\s*null",
+      "k\\s*==\\s*1",
+      "head\\s*=\\s*head\\.next",
+      "vt\\s*<\\s*k\\s*-\\s*1",
+      "p\\s*==\\s*null\\s*\\|\\|\\s*p\\.next\\s*==\\s*null",
+      "p\\.next\\s*=\\s*p\\.next\\.next"
+    ],
+    "sample": "void xoak(int k){ if(head==null){} else if(k==1){head=head.next;} else{int vt=1;Node p=head;while(p!=null && vt<k-1){vt++;p=p.next;} if(p==null || p.next==null){} else{p.next=p.next.next;} } }"
+  }
+]
